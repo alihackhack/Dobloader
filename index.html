@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پخش کننده ویدیو با قابلیت دانلود</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .creator {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffcc44;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .input-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        label {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(253, 187, 45, 0.5);
+            background: white;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #fdbb2d;
+            color: #1a2a6c;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #ffcc44;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .player-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        #videoPlayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .video-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .video-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .download-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .instructions h2 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .instructions ul {
+            padding-right: 20px;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .input-group {
+                gap: 10px;
+            }
+            
+            .video-container {
+                padding-top: 75%; /* 4:3 Aspect Ratio for mobile */
+            }
+            
+            .video-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="creator">سازنده 𝐭𝐬𝐝  </div>
+    <div class="container">
+        <header>
+            <h1>پخش کننده ویدیو با قابلیت دانلود</h1>
+            <p class="description">لینک ویدیو خود را وارد کنید تا به صورت آنلاین پخش شود و امکان دانلود آن نیز فراهم گردد.</p>
+        </header>
+        
+        <section class="input-section">
+            <div class="input-group">
+                <label for="videoUrl">لینک ویدیو (URL):</label>
+                <input type="text" id="videoUrl" placeholder="https://example.com/video.mp4">
+                <button id="playButton">پخش ویدیو</button>
+            </div>
+        </section>
+        
+        <section class="player-section" id="playerSection">
+            <div class="video-container">
+                <video id="videoPlayer" controls>
+                    مرورگر شما از تگ ویدیو پشتیبانی نمی‌کند.
+                </video>
+            </div>
+            <div class="video-info">
+                <div>
+                    <h3 class="video-title" id="videoTitle">ویدیو در حال پخش</h3>
+                    <p id="videoStatus">ویدیو آماده پخش است</p>
+                </div>
+                <a href="#" id="downloadLink" class="download-btn">دانلود ویدیو</a>
+            </div>
+        </section>
+        
+        <section class="instructions">
+            <h2>راهنما</h2>
+            <ul>
+                <li>لینک مستقیم ویدیو (با پسوند mp4, webm, ogg و...) را در کادر بالا وارد کنید.</li>
+                <li>این پخش کننده امکان دانلود ویدیو را فراهم می‌کند.</li>
+                <li>برای بهترین تجربه، از مرورگرهای مدرن مانند Chrome، Firefox یا Edge استفاده کنید.</li>
+                <li>توجه: این پخش کننده فقط از لینک‌های مستقیم ویدیو پشتیبانی می‌کند.</li>
+                <li>برای ویدیوهای آنلاین از سرویس‌های دیگر، ممکن است نیاز به استفاده از CORS Proxy باشد.</li>
+            </ul>
+        </section>
+        
+        <footer>
+            <p>پخش کننده ویدیو با قابلیت دانلود - طراحی شده توسط 𝐭𝐬𝐝</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoUrlInput = document.getElementById('videoUrl');
+            const playButton = document.getElementById('playButton');
+            const playerSection = document.getElementById('playerSection');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoTitle = document.getElementById('videoTitle');
+            const videoStatus = document.getElementById('videoStatus');
+            const downloadLink = document.getElementById('downloadLink');
+            
+            // رویداد کلیک روی دکمه پخش
+            playButton.addEventListener('click', function() {
+                const videoUrl = videoUrlInput.value.trim();
+                
+                if (videoUrl) {
+                    // نمایش بخش پخش کننده
+                    playerSection.style.display = 'block';
+                    
+                    // تنظیم منبع ویدیو
+                    videoPlayer.src = videoUrl;
+                    
+                    // تنظیم عنوان ویدیو
+                    const fileName = videoUrl.split('/').pop().split('?')[0];
+                    videoTitle.textContent = fileName || 'ویدیو در حال پخش';
+                    
+                    // تنظیم لینک دانلود
+                    downloadLink.href = videoUrl;
+                    downloadLink.download = fileName || 'video';
+                    
+                    // تلاش برای پخش ویدیو
+                    videoPlayer.load();
+                    videoStatus.textContent = 'در حال بارگذاری ویدیو...';
+                    
+                    // رویدادهای ویدیو
+                    videoPlayer.addEventListener('loadeddata', function() {
+                        videoStatus.textContent = 'ویدیو آماده پخش است';
+                    });
+                    
+                    videoPlayer.addEventListener('error', function() {
+                        videoStatus.textContent = 'خطا در بارگذاری ویدیو. لطفاً لینک را بررسی کنید.';
+                    });
+                    
+                    videoPlayer.addEventListener('waiting', function() {
+                        videoStatus.textContent = 'در حال بارگذاری ویدیو...';
+                    });
+                    
+                    videoPlayer.addEventListener('playing', function() {
+                        videoStatus.textContent = 'ویدیو در حال پخش است';
+                    });
+                    
+                    // اسکرول به بخش پخش کننده
+                    playerSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('لطفاً لینک ویدیو را وارد کنید.');
+                }
+            });
+            
+            // رویداد فشار دکمه Enter در فیلد ورودی
+            videoUrlInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    playButton.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
